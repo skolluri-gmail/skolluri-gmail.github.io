@@ -1,0 +1,114 @@
+---
+import Base from '../layouts/Base.astro';
+import Art from '../components/Art.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import GitHubBar from '../components/GitHubBar.astro';
+import { SITE, TOPICS, withBase } from '../config';
+import { getArticles, getProjects, topicInfo, readingTime } from '../lib/content';
+
+const articles = await getArticles();
+const [featured, ...rest] = articles;
+const latest = rest.slice(0, 3);
+const projects = (await getProjects()).slice(0, 3);
+---
+
+<Base>
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-text">
+        <div class="eyebrow">Engineering leadership &middot; AI &middot; Technology</div>
+        <h1 class="display">
+          Notes on leading <em class="italic-green">engineering teams</em> in the age of AI.
+        </h1>
+        <p class="lede">
+          I'm {SITE.name}, {SITE.title}. I write about how great teams get built, what AI really changes, and the technology underneath it all.
+        </p>
+        <div class="actions">
+          <a class="btn" href={withBase('/articles')}>Read the writing</a>
+          <a class="ulink" href={withBase(SITE.resume)}>View my resume</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 480 520" role="img" aria-label="Abstract composition of overlapping circles and arcs, with a placeholder for your portrait">
+          <rect x="40" y="30" width="400" height="460" rx="200" fill="#1F4D3F"></rect>
+          <circle cx="330" cy="150" r="90" fill="#E8532B"></circle>
+          <circle cx="150" cy="330" r="120" fill="#F4EEE3"></circle>
+          <circle cx="150" cy="330" r="120" fill="none" stroke="#1B1A17" stroke-width="3"></circle>
+          <path d="M60 470 A180 180 0 0 1 420 470" fill="none" stroke="#F4EEE3" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"></path>
+          <circle cx="150" cy="300" r="46" fill="#D9CFBD"></circle>
+          <path d="M82 404 Q150 330 218 404 Z" fill="#D9CFBD"></path>
+          <circle cx="390" cy="400" r="26" fill="none" stroke="#F4EEE3" stroke-width="3"></circle>
+          <circle cx="390" cy="400" r="9" fill="#F4EEE3"></circle>
+        </svg>
+      </div>
+    </section>
+  </div>
+
+  <section class="band-dark">
+    <div class="band-inner">
+      <div class="band-head">
+        <h2 class="h2">What I write about</h2>
+        <span>More topics will join as the writing grows.</span>
+      </div>
+      <div class="topic-grid">
+        {TOPICS.map((t, i) => (
+          <a class="topic-card" href={withBase(`/topics/${t.slug}`)}>
+            <span class="topic-num">{String(i + 1).padStart(2, '0')}</span>
+            <span class="topic-name">{t.name}</span>
+            <p>{t.description}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    {featured && (
+      <section class="section">
+        <div class="section-head">
+          <h2 class="h2">Latest writing</h2>
+          <a class="ulink" href={withBase('/articles')}>All articles</a>
+        </div>
+        <div class="feature-grid">
+          <a class="feature" href={withBase(`/articles/${featured.id}`)}>
+            <Art class="art-16x10" seed={featured.id} variant={0} />
+            <div class="stack">
+              <div class="meta">{topicInfo(featured.data.topic).name} &middot; {readingTime(featured)} min read</div>
+              <h3>{featured.data.title}</h3>
+              <p>{featured.data.summary}</p>
+            </div>
+          </a>
+          <div class="mini-list">
+            {latest.map((a) => (
+              <a class="mini" href={withBase(`/articles/${a.id}`)}>
+                <span class="meta meta-green">{topicInfo(a.data.topic).name} &middot; {readingTime(a)} min</span>
+                <span class="mini-title">{a.data.title}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {projects.length > 0 && (
+      <section class="section" style="padding-top:16px">
+        <div class="section-head">
+          <h2 class="h2">Projects</h2>
+          <a class="ulink" href={withBase('/projects')}>All projects</a>
+        </div>
+        <div class="card-grid">
+          {projects.map((p) => <ProjectCard project={p} />)}
+        </div>
+        <GitHubBar />
+      </section>
+    )}
+
+    <section class="band-green">
+      <h2>Why I write</h2>
+      <div class="stack">
+        <p>{SITE.whyIWrite}</p>
+        <a class="btn btn-light" href={withBase('/about')}>More about me</a>
+      </div>
+    </section>
+  </div>
+</Base>

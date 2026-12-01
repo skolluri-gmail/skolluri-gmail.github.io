@@ -1,0 +1,27 @@
+---
+import Art from './Art.astro';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { name, description, language, category, repo, demo } = project.data;
+---
+
+<article class="project-card">
+  <Art seed={project.id} />
+  <div class="project-body">
+    <div class="tags">
+      <span class="tag">{language}</span>
+      <span class="tag">{category}</span>
+    </div>
+    <h3 class="project-name">{name}</h3>
+    <p>{description}</p>
+    <div class="project-links">
+      <a class="ulink" href={repo}>Code on GitHub &rarr;</a>
+      {demo && <a href={demo}>Live demo</a>}
+    </div>
+  </div>
+</article>

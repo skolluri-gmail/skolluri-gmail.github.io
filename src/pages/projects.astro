@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { SITE } from '../config';
+import { getProjects } from '../lib/content';
+
+const projects = await getProjects();
+const categories = [...new Set(projects.map((p) => p.data.category))];
+---
+
+<Base title="Projects" description={`Things ${SITE.name} has built: tools, experiments and open source.`} current="projects">
+  <div class="wrap">
+    <header class="page-head">
+      <div class="page-head-text">
+        <div class="eyebrow">Things I've built</div>
+        <h1 class="giant">Projects</h1>
+      </div>
+      <div class="stack" style="gap:24px;align-items:flex-start">
+        <p class="lede">[Two sentences on what you build and why: side projects, open-source tools, experiments with AI.]</p>
+        <a class="btn" href={`https://github.com/${SITE.github}`}>Follow on GitHub</a>
+      </div>
+    </header>
+
+    {categories.length > 1 && (
+      <div class="filters" id="filters">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+        {categories.map((c) => (
+          <button class="chip" type="button" data-filter={c} aria-pressed="false">{c}</button>
+        ))}
+      </div>
+    )}
+
+    <section class="card-grid" style="padding:48px 0 88px">
+      {projects.map((p) => (
+        <div data-category={p.data.category} style="display:contents">
+          <ProjectCard project={p} />
+        </div>
+      ))}
+    </section>
+  </div>
+
+  <section class="band-full-green">
+    <div class="band-inner" style="flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px 48px">
+      <div class="stack" style="flex:1 1 320px">
+        <h2 class="h2" style="font-style:italic">There's more on GitHub.</h2>
+        <p style="font-size:19px;color:#dde8e1">[A line about contributions, experiments and what you're tinkering with now.]</p>
+      </div>
+      <a class="btn btn-light" href={`https://github.com/${SITE.github}`}>github.com/{SITE.github}</a>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const filters = document.getElementById('filters');
+  if (filters) {
+    const buttons = filters.querySelectorAll<HTMLButtonElement>('button');
+    const cards = document.querySelectorAll<HTMLElement>('[data-category]');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.filter;
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        cards.forEach((card) => {
+          card.style.display = cat === 'all' || card.dataset.category === cat ? 'contents' : 'none';
+        });
+      });
+    });
+  }
+</script>

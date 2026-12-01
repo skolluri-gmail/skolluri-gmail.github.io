@@ -1,0 +1,71 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Art from '../../components/Art.astro';
+import Portrait from '../../components/Portrait.astro';
+import { SITE, withBase } from '../../config';
+import { getArticles, topicInfo, readingTime, formatDate, KIND_LABEL } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  return articles.map((article) => ({ params: { id: article.id }, props: { article } }));
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+const { title, summary, topic, kind, pubDate } = article.data;
+const topicName = topicInfo(topic).name;
+
+const others = (await getArticles()).filter((a) => a.id !== article.id).slice(0, 3);
+---
+
+<Base title={title} description={summary} current="writing">
+  <div class="wrap">
+    <header class="article-head">
+      <div class="meta">
+        <a href={withBase(`/topics/${topic}`)}>{topicName}</a> &nbsp;&middot;&nbsp; {KIND_LABEL[kind]}
+      </div>
+      <h1 class="display">{title}</h1>
+      <p class="dek">{summary}</p>
+      <div class="byline">
+        <Portrait size={48} />
+        <div>
+          <b style="font-weight:600">{SITE.name}</b>
+          <small>{formatDate(pubDate)} &middot; {readingTime(article)} min read</small>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <div class="hero-wide">
+    <Art seed={article.id} />
+  </div>
+
+  <article class="prose">
+    <Content />
+  </article>
+
+  <div class="wrap">
+    <section class="author-card">
+      <Portrait size={72} />
+      <div class="stack">
+        <b>Written by {SITE.name}</b>
+        <span>{SITE.title}. <a class="ulink" href={withBase('/about')}>More about me</a></span>
+      </div>
+    </section>
+
+    {others.length > 0 && (
+      <section class="related">
+        <h2 class="h2">Keep reading</h2>
+        <div class="related-grid">
+          {others.map((a) => (
+            <a class="stack" href={withBase(`/articles/${a.id}`)}>
+              <span class="meta meta-green">{topicInfo(a.data.topic).name} &middot; {readingTime(a)} min</span>
+              <span class="mini-title">{a.data.title}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+</Base>

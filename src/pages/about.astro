@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, FOCUS, EXPERIENCE, withBase } from '../config';
+---
+
+<Base title="About" description={`About ${SITE.name}, ${SITE.title}.`} current="about">
+  <div class="wrap">
+    <section class="about-hero">
+      <div class="stack" style="gap:28px">
+        <div class="eyebrow">About</div>
+        <h1 class="display">I help engineering teams do their <em class="italic-green">best work</em>.</h1>
+        <p class="lede" style="max-width:540px">{SITE.aboutIntro}</p>
+        <div class="actions">
+          <a class="btn" href={withBase(SITE.resume)}>Download resume</a>
+          <a class="ulink" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 480 520" role="img" aria-label="Portrait placeholder inside an arch shape with abstract circles" style="max-width:440px">
+          <rect x="40" y="30" width="400" height="460" rx="200" fill="#E8532B"></rect>
+          <circle cx="140" cy="130" r="70" fill="#F4EEE3"></circle>
+          <circle cx="360" cy="420" r="60" fill="#1F4D3F"></circle>
+          <circle cx="240" cy="270" r="74" fill="#D9CFBD"></circle>
+          <path d="M130 440 Q240 320 350 440 Z" fill="#D9CFBD"></path>
+          <text x="240" y="478" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#1B1A17">[YOUR PHOTO]</text>
+        </svg>
+      </div>
+    </section>
+  </div>
+
+  <section class="band-full-green">
+    <div class="band-inner">
+      <h2 class="h2" style="font-style:italic">What I focus on</h2>
+      <div class="focus-grid">
+        {FOCUS.map((f) => (
+          <div class="focus"><b>{f.title}</b><span>{f.text}</span></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="exp" id="resume">
+      <div class="stack" style="gap:20px;align-content:start;align-items:flex-start">
+        <h2 class="h2">Experience</h2>
+        <a class="ulink" href={withBase(SITE.resume)}>Download the full resume (PDF)</a>
+      </div>
+      <div class="exp-list">
+        {EXPERIENCE.map((e) => (
+          <div class="exp-item">
+            <span class="exp-years">{e.years}</span>
+            <span class="exp-main">
+              <span class="exp-role">{e.role}</span>
+              <span style="color:var(--muted)">{e.text}</span>
+            </span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="stack" style="flex:1 1 320px;gap:10px">
+        <h2>Let's talk.</h2>
+        <p>[A line inviting recruiters, hiring managers and peers to reach out.]</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-light" href={`mailto:${SITE.email}`}>Email me</a>
+        <a class="btn btn-outline" href={SITE.linkedin}>LinkedIn</a>
+        <a class="btn btn-outline" href={`https://github.com/${SITE.github}`}>GitHub</a>
+      </div>
+    </section>
+  </div>
+</Base>

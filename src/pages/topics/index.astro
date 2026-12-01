@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import { withBase } from '../../config';
+import { getArticles, allTopicSlugs, topicInfo } from '../../lib/content';
+
+const articles = await getArticles();
+const topics = allTopicSlugs(articles).map((slug) => ({
+  ...topicInfo(slug),
+  count: articles.filter((a) => a.data.topic === slug).length,
+}));
+---
+
+<Base title="Topics" description="Browse the writing by topic." current="topics">
+  <div class="wrap">
+    <header class="page-head">
+      <div class="page-head-text">
+        <div class="eyebrow">Browse by topic</div>
+        <h1 class="giant">Topics</h1>
+      </div>
+      <p class="lede">Pick a subject to see everything I've written about it.</p>
+    </header>
+  </div>
+  <section class="band-dark">
+    <div class="band-inner">
+      <div class="topic-grid">
+        {topics.map((t, i) => (
+          <a class="topic-card" href={withBase(`/topics/${t.slug}`)}>
+            <span class="topic-num">{String(i + 1).padStart(2, '0')}</span>
+            <span class="topic-name">{t.name}</span>
+            <p>{t.description}</p>
+            <p>{t.count} {t.count === 1 ? 'article' : 'articles'}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

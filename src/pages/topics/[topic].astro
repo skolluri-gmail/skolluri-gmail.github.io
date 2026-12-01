@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleRow from '../../components/ArticleRow.astro';
+import { withBase } from '../../config';
+import { getArticles, allTopicSlugs, topicInfo, KIND_LABEL } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  return allTopicSlugs(articles).map((slug) => ({
+    params: { topic: slug },
+    props: { articles: articles.filter((a) => a.data.topic === slug) },
+  }));
+}
+
+const { topic } = Astro.params;
+const { articles } = Astro.props;
+const info = topicInfo(topic as string);
+const kinds = [...new Set(articles.map((a) => a.data.kind))];
+const others = allTopicSlugs(await getArticles())
+  .filter((s) => s !== topic)
+  .map(topicInfo);
+---
+
+<Base title={info.name} description={info.description} current="topics">
+  <div class="wrap">
+    <header class="page-head">
+      <div class="page-head-text">
+        <div class="crumb"><a href={withBase('/articles')}>Writing</a> &nbsp;/&nbsp; Topic</div>
+        <h1 class="giant">{info.name}</h1>
+      </div>
+      <p class="lede">{info.description}</p>
+    </header>
+
+    {kinds.length > 1 && (
+      <div class="filters" id="filters">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+        {kinds.map((k) => (
+          <button class="chip" type="button" data-filter={k} aria-pressed="false">{KIND_LABEL[k]}s</button>
+        ))}
+      </div>
+    )}
+
+    <section class="rows">
+      {articles.map((a) => <ArticleRow article={a} />)}
+      {articles.length === 0 && <p class="lede" style="padding-top:32px">Articles on this topic are coming soon.</p>}
+    </section>
+  </div>
+
+  {others.length > 0 && (
+    <section class="band-dark">
+      <div class="band-inner">
+        <h2 class="h2">Explore other topics</h2>
+        <div class="topic-grid">
+          {others.map((t) => (
+            <a class="topic-card" href={withBase(`/topics/${t.slug}`)}>
+              <span class="topic-name">{t.name}</span>
+              <p>{t.description}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</Base>
+
+<script>
+  const filters = document.getElementById('filters');
+  if (filters) {
+    const buttons = filters.querySelectorAll<HTMLButtonElement>('button');
+    const rows = document.querySelectorAll<HTMLElement>('.row');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const kind = btn.dataset.filter;
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        rows.forEach((row) => {
+          row.hidden = kind !== 'all' && row.dataset.kind !== kind;
+        });
+      });
+    });
+  }
+</script>

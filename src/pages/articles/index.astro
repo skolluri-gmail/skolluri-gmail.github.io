@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleRow from '../../components/ArticleRow.astro';
+import { getArticles } from '../../lib/content';
+
+const articles = await getArticles();
+---
+
+<Base title="Writing" description="Essays, guides and notes on AI, engineering leadership and technology." current="writing">
+  <div class="wrap">
+    <header class="page-head">
+      <div class="page-head-text">
+        <div class="eyebrow">All articles</div>
+        <h1 class="giant">Writing</h1>
+      </div>
+      <p class="lede">Essays, guides and notes on AI, engineering leadership and technology.</p>
+    </header>
+    <section class="rows" style="border-top:1.5px solid var(--ink)">
+      {articles.map((a) => <ArticleRow article={a} showTopic />)}
+      {articles.length === 0 && <p class="lede" style="padding-top:32px">Articles are on the way.</p>}
+    </section>
+  </div>
+</Base>

@@ -1,0 +1,28 @@
+---
+import { KIND_LABEL, formatDate, readingTime, topicInfo, type Article } from '../lib/content';
+import { withBase } from '../config';
+
+interface Props {
+  article: Article;
+  showTopic?: boolean;
+}
+
+const { article, showTopic = false } = Astro.props;
+const { title, summary, kind, pubDate, topic } = article.data;
+const label = [
+  KIND_LABEL[kind],
+  showTopic ? topicInfo(topic).name : null,
+  `${readingTime(article)} min`,
+  formatDate(pubDate),
+]
+  .filter(Boolean)
+  .join(' · ');
+---
+
+<a class="row" href={withBase(`/articles/${article.id}`)} data-kind={kind}>
+  <span class="meta meta-green">{label}</span>
+  <span class="row-body">
+    <span class="row-title">{title}</span>
+    <p>{summary}</p>
+  </span>
+</a>

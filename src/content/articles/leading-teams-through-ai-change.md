@@ -3,7 +3,7 @@ title: "Leading teams through AI change: reskilling, fear and adoption"
 summary: "AI adoption is as much about how people perceive their value at work as it is about technology. Here's how I think about navigating that change as an engineering leader, from addressing fear to reskilling and driving meaningful adoption."
 topic: ai
 kind: essay
-pubDate: 2026-12-01
+pubDate: 2026-11-10
 ---
 
 

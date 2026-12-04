@@ -16,14 +16,13 @@ import { SITE, FOCUS, EXPERIENCE, withBase } from '../config';
         </div>
       </div>
       <div class="hero-art">
-        <svg viewBox="0 0 480 520" role="img" aria-label="Portrait placeholder inside an arch shape with abstract circles" style="max-width:440px">
-          <rect x="40" y="30" width="400" height="460" rx="200" fill="#E8532B"></rect>
-          <circle cx="140" cy="130" r="70" fill="#F4EEE3"></circle>
-          <circle cx="360" cy="420" r="60" fill="#1F4D3F"></circle>
-          <circle cx="240" cy="270" r="74" fill="#D9CFBD"></circle>
-          <path d="M130 440 Q240 320 350 440 Z" fill="#D9CFBD"></path>
-          <text x="240" y="478" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#1B1A17">[YOUR PHOTO]</text>
-        </svg>
+        <img
+          src={withBase(SITE.photo)}
+          alt={`Portrait of ${SITE.name}`}
+          width="440"
+          height="520"
+          style="width:100%;max-width:440px;height:auto;aspect-ratio:440/520;object-fit:cover;object-position:center 25%;border-radius:220px;display:block"
+        />
       </div>
     </section>
   </div>

@@ -1,13 +1,16 @@
 ---
-// Placeholder avatar. To use your photo, put it in public/ and swap this for an <img>.
+// Round profile photo. The image file is public/images/profile.jpg (set in src/config.ts).
+import { SITE, withBase } from '../config';
 interface Props {
   size?: number;
 }
 const { size = 48 } = Astro.props;
 ---
 
-<svg viewBox="0 0 48 48" width={size} height={size} role="img" aria-label="Portrait placeholder">
-  <circle cx="24" cy="24" r="24" fill="#D9CFBD"></circle>
-  <circle cx="24" cy="19" r="8" fill="#F4EEE3"></circle>
-  <path d="M8 42 Q24 24 40 42 Z" fill="#F4EEE3"></path>
-</svg>
+<img
+  src={withBase(SITE.photo)}
+  width={size}
+  height={size}
+  alt={`Portrait of ${SITE.name}`}
+  style="border-radius:50%;object-fit:cover;object-position:center 30%;flex:none;display:block"
+/>

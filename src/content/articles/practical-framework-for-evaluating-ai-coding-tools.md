@@ -3,7 +3,7 @@ title: "A practical framework for evaluating AI coding tools"
 summary: "A practical framework for engineering leaders to evaluate AI coding tools across productivity, code quality, agent autonomy, security, and cost."
 topic: ai
 kind: essay
-pubDate: 2026-12-01
+pubDate: 2026-11-20
 ---
 
 # A practical framework for evaluating AI coding tools

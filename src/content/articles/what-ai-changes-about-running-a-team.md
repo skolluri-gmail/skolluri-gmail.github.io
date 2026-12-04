@@ -3,7 +3,7 @@ title: "What AI Actually Changes About Running an Engineering Team"
 summary: "AI is changing more than how engineers write code. It's changing how we plan work, structure teams, measure productivity and maintain technical standards."
 topic: leadership
 kind: essay
-pubDate: 2026-12-01
+pubDate: 2026-11-15
 ---
 
 When I think about how I ran engineering teams five or six years ago versus how I would run one today, the difference goes well beyond the tools engineers use to write code.

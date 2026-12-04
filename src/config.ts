@@ -8,6 +8,8 @@ export const SITE = {
   email: 'skolluri@gmail.com',
   github: 'skolluri-gmail',
   linkedin: 'https://www.linkedin.com/in/sridevikolluri',
+  // Your photo lives at public/images/profile.jpg
+  photo: '/images/profile.jpg',
   // Put your resume at public/resume.pdf
   resume: '/resume.pdf',
   aboutIntro:
